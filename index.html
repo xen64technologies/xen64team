@@ -202,6 +202,14 @@ dialog::backdrop,.scrim{background:#000a}
 body:has(dialog[open]){overflow:hidden}
 dialog .paneltop{flex-wrap:nowrap}
 .formbottom{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+dialog:has(form[data-form="project"]){width:min(94vw,680px)}
+form[data-form="project"] textarea{height:74px}
+.project-money{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:15px;background:#090b11}
+.project-money input[readonly]{color:var(--silver);border-color:var(--line)}
+.project-money .between{border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap;font-size:14px}
+.project-money output{font-weight:700;color:var(--blue);font-size:19px;font-variant-numeric:tabular-nums}
+.project-money output.settled{color:var(--green)}
+.project-money output.invalid{color:var(--red);font-size:14px}
 #toast{position:fixed;bottom:22px;right:22px;max-width:min(440px,90vw);z-index:10;background:#203254;color:white;padding:14px 18px;border-radius:10px;box-shadow:0 6px 20px #0006}
 #toast:empty{display:none}
 @media(max-width:1150px){aside{width:206px;padding-inline:13px}aside .brand{font-size:17px;margin-inline:4px}.workspace{margin-left:206px}.stat{padding:14px}.stat-label{gap:7px;font-size:13px}.metrics{gap:10px}.panel{padding:16px}.table{padding:0}.projectrow{padding-inline:14px;gap:9px}.duo{grid-template-columns:1fr 1fr}}
@@ -361,6 +369,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const root=$('#root'), modal=$('#modal')
 const statuses=['Pending','In progress','Completed']
+const projectTypes=['Hardware','Software','Hardware & Software','IoT','Robotics','AI & Computer Vision','Mobile App','Website']
 const filters=['All','Open',...statuses,'Past deadline','Payment due','Paid']
 const tables=['profiles','projects','tasks','payments','files','messages']
 const nav=[['overview','Overview','grid'],['projects','Projects','folder'],['schedule','Schedule','calendar'],['chat','Chat','chat'],['team','Team','team']]
@@ -406,7 +415,7 @@ const today=()=>iso(new Date())
 const shift=n=>{let d=new Date();d.setDate(d.getDate()+n);return iso(d)}
 const date=(s,year=true)=>local(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',...(year?{year:'numeric'}:{})})
 const cents=x=>Math.round(Number(x)*100)
-const money=x=>'₹'+Number(x).toLocaleString('en-IN',{maximumFractionDigits:2})
+const money=x=>'₹'+Number(x).toLocaleString('en-IN',{minimumFractionDigits:cents(x)%100?2:0,maximumFractionDigits:2})
 const uid=()=>crypto.randomUUID()
 const now=()=>new Date().toISOString()
 const byDate=(a,b)=>a.date.localeCompare(b.date)
@@ -596,6 +605,7 @@ function sample(){
  rows.forEach(([title,client,days,status,amount,paid,people],i)=>{
   const id=uid()
   data.projects.push({id,title,client,phone:'',description:['Monitor soil moisture and switch irrigation zones using an ESP32 and a mobile dashboard.','Build barcode scanning and a daily inventory report for the warehouse.','Check sample parts for missing components using a camera.'][i]||'Build a working prototype and prepare a walkthrough for the client.',start_date:shift(-24),deadline:shift(days),status:statuses[status],amount,members:people.map(i=>ids[i])})
+  data.projects[i].project_type=['IoT','Mobile App','AI & Computer Vision','Hardware & Software','Hardware','Website','Robotics'][i]
   if(paid)data.payments.push({id:uid(),project_id:id,amount:paid,paid_on:shift(-15),note:'First payment'})
  })
  ;[['Calibrate moisture sensor',0,0,0],['Review dashboard layout',0,0,1],['Test barcode scanner',1,1,2],['Check camera alignment',2,0,-1],['Prepare test report',2,2,1],['Send parts list',3,0,5],['Finish enclosure',4,0,-7,true]].forEach(([title,p,m,d,done=false])=>data.tasks.push({id:uid(),title,project_id:data.projects[p].id,assignee:ids[m],due_date:shift(d),done}))
@@ -645,18 +655,18 @@ function tools(kind,id,editable=true){
 function projectList(){
  const results=data.projects.filter(p=>{
   const matches=filter==='All'||p.status===filter||(filter==='Open'&&p.status!=='Completed')||(filter==='Past deadline'&&late(p))||(filter==='Payment due'&&account(p).due>0)||(filter==='Paid'&&account(p).label==='Paid')
-  return matches&&[p.title,p.client,p.phone,...p.members.map(id=>nameOf(id))].join(' ').toLowerCase().includes(search.trim().toLowerCase())
+  return matches&&[p.title,p.client,p.phone,p.project_type,...p.members.map(id=>nameOf(id))].join(' ').toLowerCase().includes(search.trim().toLowerCase())
  })
  return results.length?`<section class="panel table"><div class="projectrow header"><span>Project / client</span><span>Team</span><span>Status</span><span>Deadline</span><span>Payment</span></div>
  ${results.map(p=>{
  const a=account(p)
- return `<div class="projectrow"><div class="projectname">${pLink(p.id)}<small>${esc(p.client)}</small></div>${faces(p.members)}${status(p)}
+ return `<div class="projectrow"><div class="projectname">${pLink(p.id)}<small>${esc(p.client)}${p.project_type?' · '+esc(p.project_type):''}</small></div>${faces(p.members)}${status(p)}
  <div>${date(p.deadline)}${late(p)?'<small class="late">Past deadline</small>':''}</div>
  <div>${a.badge}<small>${a.due?money(a.due)+' due':money(p.amount)}</small></div></div>`}).join('')}</section>`:empty(data.projects.length?'No matches. Change your search or filter.':'No projects yet. Use New project to start one.')
 }
 function projects(){
  return head('Projects',data.projects.length+' total',act('newProject','New project','primary','plus'))+
- `<div class="toolbar"><label class="search">${icon('search')}<input id="search" type="search" aria-label="Search projects" placeholder="Search projects, clients or team" value="${esc(search)}"></label>
+ `<div class="toolbar"><label class="search">${icon('search')}<input id="search" type="search" aria-label="Search projects, clients, types or team" placeholder="Search projects, clients, types or team" value="${esc(search)}"></label>
  <select id="filter" aria-label="Filter projects">${options(filters,filter)}</select></div><div id="results">${projectList()}</div>`
 }
 function detail(){
@@ -665,7 +675,8 @@ function detail(){
  const tabs=['Tasks','Files','Payments','Chat']
  const tasks=data.tasks.filter(t=>t.project_id===p.id).sort((a,b)=>Number(a.done)-Number(b.done)||a.due_date.localeCompare(b.due_date))
  const a=account(p)
- const facts=[['Start date',date(p.start_date)],['Deadline',date(p.deadline)+(late(p)?' <span class="late">Late</span>':'')],['Payment',a.badge+' '+money(a.due)+' due'],['Status',status(p)]]
+ const facts=[['Project type',esc(p.project_type||'Unspecified')],['Start date',date(p.start_date)],['Deadline',date(p.deadline)+(late(p)?' <span class="late">Late</span>':'')],['Status',status(p)],
+  ['Total amount',money(p.amount)],['Paid amount',money(a.paid)],['Pending amount',money(a.due)],['Payment',a.badge]]
  return act('nav','Projects','link','back','projects')+head(p.title,p.client+(p.phone?' · '+p.phone:''),'<div class="actions">'+act('editProject','Edit project','outline','edit',p.id)+(admin()?tool('deleteProject',p.id,'trash','Delete project'):'')+'</div>')+
  `<div class="stack"><section class="panel stack"><div class="facts">${facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div>
  <div class="row wrap">${faces(p.members)}<span class="muted">${esc(p.members.map(id=>nameOf(id)).join(', '))}</span></div>
@@ -881,6 +892,8 @@ async function sync(force=false){
     }))
    }
    if(epoch!==generation)return
+   legacyProjects=fresh.projects.length>0&&!('project_type' in fresh.projects[0])
+   if(legacyProjects)fresh.projects.forEach(readProjectType)
    fresh.projects.sort((a,b)=>b.created_at.localeCompare(a.created_at))
    fresh.files.sort((a,b)=>b.created_at.localeCompare(a.created_at))
    fresh.profiles.sort((a,b)=>a.name.localeCompare(b.name))
@@ -907,16 +920,38 @@ function pop(title,body,kind='',id='',button='Save',danger=false){
  modal.querySelector('input:not([type=checkbox]),textarea')?.focus()
 }
 modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()})
+function showBalance(form){
+ const {amount,paid,pending}=form.elements
+ if(!amount||!paid)return
+ const total=cents(amount.value),received=cents(paid.value)
+ const issue=received<0||total<0?'Amounts cannot be negative.':received>total?'Paid amount exceeds the total.':''
+ const error=form.querySelector('.error')
+ if(error.textContent==='Paid amount cannot exceed the total.'||error.textContent==='The total is below the amount already received.')error.textContent=''
+ pending.value=issue||money((total-received)/100)
+ pending.className=issue?'invalid':total>0&&received===total?'settled':''
+}
+function projectMoney(p){
+ const limits='min="0" max="99999999999.99" step="0.01" inputmode="decimal" placeholder="0"'
+ const paid=p.id?account(p).paid:''
+ return '<div class="project-money"><div class="pair">'+
+  field('amount','Total amount (₹)',p.amount||'',limits,'number')+
+  field('paid','Paid amount (₹)',paid,limits+(p.id?' readonly':''),'number')+
+  '</div><div class="between"><span id="pending-label">Pending amount</span><output name="pending" aria-labelledby="pending-label" aria-live="polite"></output></div>'+
+  '<small>'+(p.id?'Change recorded payments in the Payments tab.':'Any paid amount is recorded as a payment dated today.')+'</small></div>'
+}
 function projectForm(id){
  const p=project(id)||{start_date:today(),deadline:shift(7),members:[],status:'Pending'}
  pop(id?'Edit project':'New project',
  field('title','Project title',p.title,'maxlength="140" required')+
+ '<div class="pair">'+field('project_type','Project type',p.project_type,'list="project-types" maxlength="64" placeholder="Choose or type your own" autocomplete="off"')+
+ '<datalist id="project-types">'+options(projectTypes,'')+'</datalist>'+select('status','Status',statuses,p.status)+'</div>'+
  '<div class="pair">'+field('client','Client name',p.client,'required maxlength="120"')+field('phone','Client phone',p.phone,'maxlength="40"','tel')+'</div>'+
  area('description','Description',p.description,8000)+
  '<div class="pair">'+field('start_date','Start date',p.start_date,'required','date')+field('deadline','Deadline',p.deadline,'required','date')+'</div>'+
- '<div class="pair">'+select('status','Status',statuses,p.status)+(admin()?field('amount','Total amount (₹)',p.amount||'','min="0" max="99999999999.99" step="0.01" inputmode="decimal"','number'):'')+'</div>'+
+ (admin()?projectMoney(p):'')+
  '<fieldset><legend>Assigned team members</legend>'+members().map(m=>`<label><input type="checkbox" name="members" value="${m.id}" ${p.members.includes(m.id)?'checked':''}>${esc(m.name)}</label>`).join('')+'</fieldset>',
  'project',id,id?'Save changes':'Create project')
+ showBalance(modal.querySelector('form'))
 }
 function taskForm(id){
  const t=find('tasks',id)||{due_date:project(projectId).deadline}
@@ -970,6 +1005,50 @@ async function manage(id,action,secret){
  }else unwrap(await db.rpc('team_manage',{target:id,action,secret:secret??null}))
  await updated(action==='password'?(demo?'Sample only. No password stored.':'Password changed. Member sessions revoked.'):'Team access updated')
 }
+// Projects from the original schema have no type column. Keep the type with
+// the description on those installations until the updated SQL is applied.
+const typePrefix='[Xen64 project type] '
+let legacyProjects=false
+function readProjectType(p){
+ if(p.project_type||!p.description.startsWith(typePrefix))return
+ const [line,...rest]=p.description.split('\n')
+ p.project_type=line.slice(typePrefix.length)
+ p.description=rest.join('\n')
+}
+async function saveProject(values,id,paid){
+ const payment={amount:paid,paid_on:today(),note:'Initial payment'}
+ const legacy=!demo&&legacyProjects
+ if(!demo&&!legacy&&paid){
+  const result=await db.rpc('team_create_paid_project',{details:values,initial_paid:paid,payment_date:payment.paid_on})
+  if(!result.error)return {id:result.data}
+  // Only fall back when the function itself is missing, never after a timeout.
+  if(result.error.code!=='PGRST202')throw result.error
+ }
+ let p
+ if(!legacy){
+  try{p=await write('projects',values,id)}
+  catch(e){if(e.code!=='PGRST204'||!e.message.includes('project_type'))throw e}
+ }
+ if(!p){
+  const {project_type,...row}=values
+  if(project_type)row.description=typePrefix+project_type+'\n'+row.description
+  guard(row.description.length<=8000,'Please shorten the description to leave space for the project type.')
+  p=await write('projects',row,id)
+ }
+ if(paid){
+  try{await write('payments',{project_id:p.id,...payment})}
+  catch(e){
+   // A project already exists. Never resubmit it or retry a payment automatically.
+   await updated('')
+   go('detail',p.id)
+   tab='Payments'
+   render()
+   fail(Error('Project created. Could not confirm the '+money(paid)+' initial payment. Refresh and check Payments before recording it again.'))
+   return null
+  }
+ }
+ return p
+}
 async function submit(form){
  const {form:kind,id}=form.dataset
  const fd=new FormData(form), v=Object.fromEntries(fd)
@@ -992,12 +1071,15 @@ async function submit(form){
  }
  if(kind==='project'){
   guard(v.start_date<=v.deadline,'Deadline must be on or after the start date.')
-  const values={title:need('title'),client:need('client'),phone:v.phone.trim(),description:v.description.trim(),start_date:v.start_date,deadline:v.deadline,status:v.status,members:fd.getAll('members')}
+  const values={title:need('title'),project_type:v.project_type.trim(),client:need('client'),phone:v.phone.trim(),description:v.description.trim(),start_date:v.start_date,deadline:v.deadline,status:v.status,members:fd.getAll('members')}
+  const paid=admin()&&!id?cents(v.paid||0)/100:0
   if(admin()){
-   values.amount=Number(v.amount||0)
+   values.amount=cents(v.amount||0)/100
+   guard(paid>=0&&paid<=values.amount,'Paid amount cannot exceed the total.')
    guard(!id||values.amount>=account(project(id)).paid,'The total is below the amount already received.')
   }
-  const p=await write('projects',values,id)
+  const p=await saveProject(values,id,paid)
+  if(!p)return
   await updated(id?'Project updated':'Project created')
   if(!id)go('detail',p.id)
   return
@@ -1157,6 +1239,7 @@ document.addEventListener('submit',e=>{
 })
 document.addEventListener('input',e=>{
  const el=e.target
+ if(el.closest('.project-money'))showBalance(el.form)
  if(el.id==='search'){search=el.value;$('#results').innerHTML=projectList()}
  if(el.closest('.composer'))drafts.set(el.form.dataset.id,el.value)
 })

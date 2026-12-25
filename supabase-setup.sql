@@ -304,6 +304,38 @@ revoke all on function public.team_manage(uuid,text,text),public.team_seen(uuid)
 grant execute on function public.team_manage(uuid,text,text),public.team_seen(uuid),public.team_paths(uuid) to authenticated;
 grant select,insert,delete on storage.objects to authenticated;
 
+-- Project types and initial payments. Existing installations may run this block alone.
+alter table public.projects add column if not exists project_type text not null default ''
+ check (length(project_type)<=64);
+grant insert(project_type),update(project_type) on public.projects to authenticated;
+
+-- Separate types saved by the app before this column was available.
+update public.projects
+ set project_type=substr(split_part(description,E'\n',1),length('[Xen64 project type] ')+1),
+     description=substr(description,strpos(description,E'\n')+1)
+ where project_type='' and starts_with(description,'[Xen64 project type] ')
+   and strpos(description,E'\n') between length('[Xen64 project type] ')+2 and length('[Xen64 project type] ')+65;
+
+-- Keep the existing caller's grants, row policies and amount checks for both inserts.
+create or replace function public.team_create_paid_project(details jsonb,initial_paid numeric,payment_date date)
+returns uuid language plpgsql security invoker set search_path='' as $$
+declare
+ p public.projects%rowtype;
+ pid uuid;
+begin
+ select * into p from jsonb_populate_record(null::public.projects,details);
+ insert into public.projects(title,project_type,client,phone,description,start_date,deadline,status,members,amount)
+ values(p.title,p.project_type,p.client,p.phone,p.description,p.start_date,p.deadline,p.status,p.members,p.amount)
+ returning id into pid;
+ insert into public.payments(project_id,amount,paid_on,note)
+ values(pid,initial_paid,payment_date,'Initial payment');
+ return pid;
+end $$;
+revoke all on function public.team_create_paid_project(jsonb,numeric,date) from public,anon;
+grant execute on function public.team_create_paid_project(jsonb,numeric,date) to authenticated;
+notify pgrst,'reload schema';
+-- End project types and initial payments.
+
 do $$
 declare t text;
 begin

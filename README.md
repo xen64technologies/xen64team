@@ -22,6 +22,14 @@ git push -u origin main
 7. In GitHub **Settings → Pages** choose **Deploy from a branch**, **main**, **/(root)** and save. Alternatively import the repository into Vercel as a static site with no build command.
 8. Open the deployed site and sign in. Share its link with your team. Approve each new account in **Team**. All approved users see every project and payment. Only admins manage payment amounts, project deletion and access.
 
+## Project types and opening payments
+
+Choose a suggested project type or enter your own. Admins can set the total and record an amount already paid when creating a project. The app dates the opening payment today and calculates the pending amount from all saved payments. Correct a payment or its date under **Payments**. Editing the project never adds a second payment.
+
+For an existing database, run the block marked **Project types and initial payments** through **End project types and initial payments** in `supabase-setup.sql` in the Supabase SQL Editor. It adds a dedicated type column and saves a new project and its initial payment in one transaction.
+
+Until then, the app stores the type on a tagged first line of the description and saves the payment separately. The SQL block moves existing tags into the type column. If a payment cannot be confirmed, refresh the project's **Payments** tab and verify the history before recording it again.
+
 ## If signup stops at “Signup needs attention”
 
 Usernames become internal addresses such as `tamil.g@team.xen64tech.site`. They have no inbox. If Supabase asks for verification or reports an invalid email address, check **Confirm email** in step 2 on the project configured in `index.html`. Choose **Check again** after saving. Keep the Email provider enabled and leave `LOGIN_DOMAIN` unchanged. If a previous attempt already created a user, check its confirmation status under **Authentication → Users** before retrying.
