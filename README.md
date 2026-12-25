@@ -5,7 +5,7 @@ Open `index.html` and choose **Explore with sample data** to try the site withou
 ## Connect your team
 
 1. Create a **new, empty Supabase project** for this team. In **SQL Editor**, paste the entire contents of `supabase-setup.sql` and run it. You can run it again without clearing team data.
-2. In **Authentication**, enable email and password signups. Turn off **Confirm email** in the Email provider or signup settings. Set the [minimum password length](https://supabase.com/docs/guides/auth/password-security) to at least 8. Leave anonymous sign-ins off.
+2. Open [Authentication → Sign In / Providers](https://supabase.com/dashboard/project/_/auth/providers). Enable email and password signups. Turn off **Confirm email** and save. Set the [minimum password length](https://supabase.com/docs/guides/auth/password-security) to at least 8. Leave anonymous sign-ins off.
 3. Copy the project URL and [publishable key](https://supabase.com/docs/guides/api/api-keys) from Supabase. Paste them between the quotes for `SUPABASE_URL` and `SUPABASE_KEY` at the top of `index.html`. A legacy anon key also works. Never put a secret or service_role key in this file or in Git.
 4. Check `TEAM_NAME` and `LOGIN_DOMAIN`. Keep the domain unchanged once users join. Enter usernames like `tamil.g`, without an email address. For optional branding, put your own `logo.png` beside `index.html`. Hosted pages use it for the sign-in page, sidebar and favicon. A direct file preview shows the company name.
 5. **Create your own account first, before publishing.** From this folder run `python -m http.server 8000 --bind 127.0.0.1`. Open [the local website](http://127.0.0.1:8000/), choose **Create account** and check that your role is Admin. Stop the server with Ctrl+C. The first signup automatically receives admin access.
@@ -21,6 +21,12 @@ git push -u origin main
 
 7. In GitHub **Settings → Pages** choose **Deploy from a branch**, **main**, **/(root)** and save. Alternatively import the repository into Vercel as a static site with no build command.
 8. Open the deployed site and sign in. Share its link with your team. Approve each new account in **Team**. All approved users see every project and payment. Only admins manage payment amounts, project deletion and access.
+
+## If signup stops at “Signup needs attention”
+
+Usernames become internal addresses such as `tamil.g@team.xen64tech.site`. They have no inbox. If Supabase asks for verification or reports an invalid email address, check **Confirm email** in step 2 on the project configured in `index.html`. Choose **Check again** after saving. Keep the Email provider enabled and leave `LOGIN_DOMAIN` unchanged. If a previous attempt already created a user, check its confirmation status under **Authentication → Users** before retrying.
+
+This setup skips email verification for the entire Supabase project. Use a dedicated project, register the owner first, and verify each team member before approving access.
 
 ## Before using client data
 
