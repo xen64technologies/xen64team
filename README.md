@@ -24,7 +24,7 @@ git push -u origin main
 
 ## Project types and opening payments
 
-Choose a suggested project type or enter your own. Admins can set the total and record an amount already paid when creating a project. The app dates the opening payment today and calculates the pending amount from all saved payments. Correct a payment or its date under **Payments**. Editing the project never adds a second payment.
+Choose a suggested project type or enter your own. Admins can enter the total received so far in **Paid amount** when creating or editing a project. Increasing it from ₹3,000 to ₹5,000 records a new ₹2,000 payment dated today. Keeping it unchanged adds no payment. To reduce the total received, correct the original entry under **Payments**. The pending amount updates automatically.
 
 For an existing database, run the block marked **Project types and initial payments** through **End project types and initial payments** in `supabase-setup.sql` in the Supabase SQL Editor. It adds a dedicated type column and saves a new project and its initial payment in one transaction.
 

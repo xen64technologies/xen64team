@@ -205,7 +205,6 @@ dialog .paneltop{flex-wrap:nowrap}
 dialog:has(form[data-form="project"]){width:min(94vw,680px)}
 form[data-form="project"] textarea{height:74px}
 .project-money{display:grid;gap:12px;border:1px solid var(--line);border-radius:12px;padding:15px;background:#090b11}
-.project-money input[readonly]{color:var(--silver);border-color:var(--line)}
 .project-money .between{border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap;font-size:14px}
 .project-money output{font-weight:700;color:var(--blue);font-size:19px;font-variant-numeric:tabular-nums}
 .project-money output.settled{color:var(--green)}
@@ -920,24 +919,32 @@ function pop(title,body,kind='',id='',button='Save',danger=false){
  modal.querySelector('input:not([type=checkbox]),textarea')?.focus()
 }
 modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()})
+const lowerPaidMessage='To reduce the paid amount, correct the original payment in the Payments tab.'
 function showBalance(form){
  const {amount,paid,pending}=form.elements
  if(!amount||!paid)return
  const total=cents(amount.value),received=cents(paid.value)
- const issue=received<0||total<0?'Amounts cannot be negative.':received>total?'Paid amount exceeds the total.':''
+ const recorded=cents(paid.defaultValue)
+ const issue=received<0||total<0?'Amounts cannot be negative.':received>total?'Paid amount exceeds the total.':received<recorded?lowerPaidMessage:''
  const error=form.querySelector('.error')
- if(error.textContent==='Paid amount cannot exceed the total.'||error.textContent==='The total is below the amount already received.')error.textContent=''
+ if([lowerPaidMessage,'Paid amount cannot exceed the total.','The total is below the amount already received.'].includes(error.textContent))error.textContent=''
  pending.value=issue||money((total-received)/100)
  pending.className=issue?'invalid':total>0&&received===total?'settled':''
+ if(form.dataset.id){
+  const extra=(received-recorded)/100
+  const hint=form.querySelector('#paid-hint')
+  hint.textContent=!issue&&extra>0?'Saving will record '+money(extra)+' as a new payment today.':
+   money(recorded/100)+' already paid. Enter the total received so far.'
+ }
 }
 function projectMoney(p){
  const limits='min="0" max="99999999999.99" step="0.01" inputmode="decimal" placeholder="0"'
- const paid=p.id?account(p).paid:''
+ const paid=p.id?account(p).paid||'':''
  return '<div class="project-money"><div class="pair">'+
   field('amount','Total amount (₹)',p.amount||'',limits,'number')+
-  field('paid','Paid amount (₹)',paid,limits+(p.id?' readonly':''),'number')+
+  field('paid','Paid amount (₹)',paid,limits+' aria-describedby="paid-hint"','number')+
   '</div><div class="between"><span id="pending-label">Pending amount</span><output name="pending" aria-labelledby="pending-label" aria-live="polite"></output></div>'+
-  '<small>'+(p.id?'Change recorded payments in the Payments tab.':'Any paid amount is recorded as a payment dated today.')+'</small></div>'
+  '<small id="paid-hint">Any paid amount is recorded as a payment dated today.</small></div>'
 }
 function projectForm(id){
  const p=project(id)||{start_date:today(),deadline:shift(7),members:[],status:'Pending'}
@@ -1016,9 +1023,9 @@ function readProjectType(p){
  p.description=rest.join('\n')
 }
 async function saveProject(values,id,paid){
- const payment={amount:paid,paid_on:today(),note:'Initial payment'}
+ const payment={amount:paid,paid_on:today(),note:id?'Payment from project edit':'Initial payment'}
  const legacy=!demo&&legacyProjects
- if(!demo&&!legacy&&paid){
+ if(!id&&!demo&&!legacy&&paid){
   const result=await db.rpc('team_create_paid_project',{details:values,initial_paid:paid,payment_date:payment.paid_on})
   if(!result.error)return {id:result.data}
   // Only fall back when the function itself is missing, never after a timeout.
@@ -1043,7 +1050,7 @@ async function saveProject(values,id,paid){
    go('detail',p.id)
    tab='Payments'
    render()
-   fail(Error('Project created. Could not confirm the '+money(paid)+' initial payment. Refresh and check Payments before recording it again.'))
+   fail(Error('Project saved. Could not confirm the '+money(paid)+' payment. Refresh and check Payments before recording it again.'))
    return null
   }
  }
@@ -1072,13 +1079,23 @@ async function submit(form){
  if(kind==='project'){
   guard(v.start_date<=v.deadline,'Deadline must be on or after the start date.')
   const values={title:need('title'),project_type:v.project_type.trim(),client:need('client'),phone:v.phone.trim(),description:v.description.trim(),start_date:v.start_date,deadline:v.deadline,status:v.status,members:fd.getAll('members')}
-  const paid=admin()&&!id?cents(v.paid||0)/100:0
+  let paymentToAdd=0
   if(admin()){
-   values.amount=cents(v.amount||0)/100
-   guard(paid>=0&&paid<=values.amount,'Paid amount cannot exceed the total.')
-   guard(!id||values.amount>=account(project(id)).paid,'The total is below the amount already received.')
+   const total=cents(v.amount),received=cents(v.paid)
+   const recorded=cents(form.elements.paid.defaultValue)
+   guard(total>=recorded,'The total is below the amount already received.')
+   guard(received>=recorded,lowerPaidMessage)
+   guard(received<=total,'Paid amount cannot exceed the total.')
+   values.amount=total/100
+   paymentToAdd=(received-recorded)/100
+   if(id&&paymentToAdd){
+    // Recheck the ledger if another admin recorded a payment while the form was open.
+    const ledger=demo?data.payments.filter(x=>x.project_id===id):
+     await rows(()=>db.from('payments').select('id,amount',{count:'exact'}).eq('project_id',id))
+    guard(ledger.reduce((sum,x)=>sum+cents(x.amount),0)===recorded,'Payments changed. Close this form, refresh and check the paid amount before editing again.')
+   }
   }
-  const p=await saveProject(values,id,paid)
+  const p=await saveProject(values,id,paymentToAdd)
   if(!p)return
   await updated(id?'Project updated':'Project created')
   if(!id)go('detail',p.id)
