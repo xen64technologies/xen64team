@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// Public browser settings. Never paste an admin or secret key here.
+const SUPABASE_URL = ''
+const SUPABASE_KEY = ''
+const TEAM_NAME = 'Xen64 Technologies'
+const LOGIN_DOMAIN = 'team.xen64tech.site'
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12307F">
+<title>Xen64 Technologies · Team projects</title>
+<link id="favicon" rel="icon" href="data:,">
+<style>
+:root{--navy:#12307f;--gold:#f4b830;--blue:#1846b3;--ink:#16233e;--muted:#60708a;--line:#e1e7f0;--paper:#f5f7fb;--soft:#edf3ff;--red:#b52636;--green:#08734e;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box;min-width:0}
+body,h1,h2,h3,p,ul,figure{margin:0}
+body{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button,.btn{border:1px solid transparent;background:transparent;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;gap:8px;padding:10px 15px;border-radius:9px;line-height:1.35}
+button:hover,a.btn:hover{background:#e9effc;color:var(--navy)}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--navy);color:white}
+.primary:hover{background:#1d47ab;color:white}
+.outline{background:white;border-color:#d7deeb}
+.link{padding:5px 0;color:var(--blue);text-align:left;justify-content:start;font-size:14px}
+.link:hover{background:none;text-decoration:underline}
+.danger{color:var(--red)}
+.danger.primary{background:var(--red);color:white}
+.icon{padding:8px;color:var(--muted)}
+.icon.danger:hover{color:var(--red);background:#fff0ef}
+:focus-visible{outline:3px solid #2885ef;outline-offset:3px}
+input,select,textarea{background:white;border:1px solid #cdd6e5;width:100%;padding:10px 12px;border-radius:8px;min-height:44px}
+textarea{resize:vertical}
+input[type=checkbox]{accent-color:var(--blue);min-height:auto;width:18px;height:18px;flex:none;margin:0;cursor:pointer}
+label,legend{font-size:14px;font-weight:600;display:grid;gap:6px}
+label :is(input,select,textarea){font-size:16px;font-weight:400}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;max-height:170px;overflow:auto;margin:0}
+fieldset label,.check{display:flex;align-items:center;gap:10px;font-weight:400;padding:5px 0}
+h1,h2,h3{line-height:1.22;letter-spacing:-.035em}
+h1{font-size:clamp(26px,2.5vw,34px)}
+h2{font-size:20px}
+h3{font-size:17px}
+small,.muted{display:block;color:var(--muted);font-size:14px;font-weight:400}
+small{font-size:13px}
+.row,.between,.actions,.person,.entry,.line,.pagehead,.paneltop,.brand,.stat-label{display:flex;align-items:center;gap:12px}
+.between,.pagehead,.paneltop{justify-content:space-between}
+.wrap,.actions,.pagehead,.paneltop{flex-wrap:wrap}
+.actions{gap:6px}
+.fill{flex:1}
+.stack,form{display:grid;gap:17px}
+.stack{align-content:start}
+.pair,.duo,.metrics{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair{gap:14px}
+.tag{padding:4px 10px;border-radius:20px;font-weight:600;font-size:12.5px;display:inline-flex;align-items:center;background:#eef1f6;color:#53637c;white-space:nowrap;line-height:1.55}
+.good{color:var(--green);background:#def6ea}
+.bad{color:var(--red);background:#ffeaed}
+.warn{color:#885500;background:#fff1cc}
+.info{color:#154eac;background:#e4efff}
+.late{color:var(--red)!important}
+.positive{color:var(--green)}
+.notice{padding:11px 15px;background:#fff4d4;color:#714900;border-radius:9px;font-size:14px}
+.error{color:#a52430;background:#fff0ef;padding:11px;border-radius:8px;font-size:14px}
+.error:empty{display:none}
+.panel,.stat{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #182d5004}
+.panel{padding:22px}
+.paneltop{margin-bottom:16px}
+.paneltop .link{font-size:13px}
+.empty{padding:32px 12px;text-align:center;color:var(--muted);font-size:14px}
+.entry{padding:15px 0;border-top:1px solid #ebeff5}
+.entry:last-child{padding-bottom:0}
+.entry .text,.text{overflow-wrap:anywhere;white-space:pre-wrap}
+.entry .text{font-size:14px}
+.entry .link{padding:0}
+.end{text-align:right}
+.name{font-weight:600;text-align:left;display:block;color:var(--ink);padding:0}
+button.name:hover{background:none;color:var(--blue);text-decoration:underline}
+.avatar,.tile{display:inline-grid;place-items:center;border-radius:50%;width:36px;height:36px;flex:none;font-size:13px;line-height:1;font-weight:700;background:#e4edff;color:#1c46a7}
+.tile{width:42px;height:42px;border-radius:11px;background:#eaf1ff;color:var(--blue)}
+.t1{background:#efe9ff;color:#6b39aa}.t2{background:#d9f5ec;color:#087052}.t3{background:#ffefd1;color:#8f5800}.t4{background:#fce7ec;color:#b52e4a}
+.person{gap:10px}
+.faces{display:flex;padding-left:6px;align-items:center}
+.faces .avatar{width:32px;height:32px;font-size:12px;border:2px solid white;margin-left:-6px}
+.brand{font-size:23px;line-height:1.12;font-weight:700;letter-spacing:-.04em}
+.brand img{display:block;max-height:72px;max-width:160px;object-fit:contain}
+.brand .bar{width:5px;height:42px;background:var(--gold);border-radius:4px;flex:none}
+.gate{min-height:100dvh;display:grid;grid-template-columns:45% 1fr}
+.gateaside{background:var(--navy);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(35px,5vw,90px);position:relative;isolation:isolate;overflow:hidden;gap:56px}
+.gateaside .brand{max-width:210px;font-size:30px}
+.gateaside .brand .bar{height:60px}
+.gateaside h1{font-size:clamp(44px,4.75vw,82px);letter-spacing:-.06em;line-height:1.03;margin-bottom:25px}
+.gateaside h1 span{color:var(--gold)}
+.gateaside p{max-width:355px;color:#dae4ff;font-size:18px}
+.gateaside .circuit{position:absolute;width:98%;height:auto;bottom:-2%;right:-10%;z-index:-1}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.gateaside .eyebrow{color:#c3d3ff}
+.gatebody{display:grid;place-items:center;padding:50px 32px;background:white}
+.auth{width:min(100%,430px);display:grid;gap:21px}
+.auth p{color:var(--muted)}
+.auth h2{font-size:31px}
+.auth .tile{width:54px;height:54px;background:var(--soft)}
+.auth .tile svg{width:26px;height:26px}
+.auth .primary{width:100%;padding:15px}
+.auth ol{margin:0;padding:18px 22px 18px 42px;background:var(--paper);border-radius:12px;color:#42516b}
+.auth li{padding:5px}
+.auth li::marker{color:var(--blue);font-weight:bold}
+.auth .link{justify-content:center}
+.auth code{color:var(--navy);font-size:13px;font-weight:bold}
+aside{background:var(--navy);width:235px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;gap:25px;padding:30px 17px 20px;z-index:5;color:white;overflow:auto}
+aside .brand{margin:0 10px 18px}
+aside .eyebrow{padding-left:15px;color:#afc6ff;font-size:11px}
+nav{display:grid;gap:6px;margin-top:13px}
+aside button{color:#e1eaff;justify-content:flex-start;text-align:left;gap:13px;padding:13px 15px}
+aside button:hover{background:#ffffff17;color:white}
+aside button.active{background:var(--gold);color:#152550}
+aside :focus-visible{outline-color:white}
+aside .bottom{margin-top:auto;display:grid;gap:5px}
+aside .profile{border-top:1px solid #ffffff38;border-radius:0;padding:18px 4px 7px;gap:10px;margin-top:8px}
+.profile small{color:#c4d6ff;margin-top:4px}
+.profile .avatar{background:#d9e6ff;color:var(--navy)}
+.counter{background:#ffdc78;color:#2e3570;min-width:22px;border-radius:15px;font-size:12px;text-align:center;padding:3px 6px;margin-left:auto}
+.active .counter{background:var(--navy);color:white}
+.workspace{margin-left:235px;padding:29px clamp(20px,2.6vw,48px) 52px}
+main,.workspace>.notice,.workspace>.error{max-width:1540px;margin-inline:auto}
+.workspace>.notice,.workspace>.error:not(:empty){margin-bottom:18px}
+.pagehead{margin-bottom:25px;gap:15px}
+.pagehead .muted{margin-top:6px;font-size:15px}
+.pagehead .primary{padding:12px 18px}
+.mobile,.scrim{display:none}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.stat{padding:19px;display:block;text-align:left;border-radius:14px}
+.stat:hover{background:white;border-color:#aabce2;color:var(--ink)}
+.stat strong{display:block;font-size:clamp(23px,2.1vw,33px);letter-spacing:-.04em;margin-top:17px;font-variant-numeric:tabular-nums}
+.stat-label{font-size:14px;color:#52617a;gap:10px}
+.stat-label .tile{height:36px;width:36px;border-radius:10px}
+.stat-label .tile.bad{background:#ffe9ed;color:#c23743}
+.stat-label .tile.good{background:#dcf6ea;color:var(--green)}
+.stat-label .tile.warn{background:#fff1cc;color:#945700}
+.duo{align-items:start;grid-template-columns:1.22fr 1fr}
+.datebox{background:#f1f5fe;min-width:48px;color:var(--navy);border-radius:9px;text-align:center;font-weight:700;line-height:1.2;padding:7px;font-size:18px}
+.datebox small{font-size:11px;text-transform:uppercase;color:inherit;font-weight:600;letter-spacing:.04em}
+.datebox.late{background:#fff0ee}
+.due{font-size:13px;color:var(--muted)}
+.done{text-decoration:line-through;color:var(--muted)}
+.toolbar{display:flex;gap:12px;margin-bottom:18px}
+.search{position:relative;flex:1}
+.search svg{position:absolute;left:13px;top:12px;color:var(--muted)}
+.search input{padding-left:42px;font-weight:400}
+.toolbar select,.compact{width:auto;font-size:14px;max-width:100%}
+.table{padding:0;overflow:hidden}
+.projectrow{display:grid;grid-template-columns:minmax(150px,1.7fr) 1fr 140px 1fr 1fr;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.projectrow:last-child{border:none}
+.projectrow.header{background:#fafbfe;color:#596783;font-size:13px;font-weight:600;padding-block:14px}
+.status{width:100%;min-height:36px;padding:6px 8px;font-size:13px;border:0;border-radius:9px;cursor:pointer;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.facts b{display:block;margin-top:4px}
+.drop{padding:22px 12px;border:1.5px dashed #afbfdf;background:#f7faff;text-align:center;border-radius:11px}
+.drop.hover{border-color:var(--blue);background:#e3eeff}
+.drop .link{display:inline-flex;align-items:center;gap:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button{font-size:14px;padding:9px 12px;color:var(--muted)}
+.tabs .active,.room.active{background:#e7efff;color:var(--navy)}
+.chatgrid{display:grid;grid-template-columns:minmax(210px,29%) 1fr;gap:16px}
+.rooms,.chatpanel{height:clamp(435px,calc(100dvh - 220px),930px)}
+.rooms{overflow:auto;padding:12px}
+.room{width:100%;text-align:left;justify-content:flex-start;margin:2px 0}
+.chatpanel{display:flex;flex-direction:column;gap:14px}
+.chatpanel h2{flex:none}
+.log{flex:1;overflow:auto;border-block:1px solid var(--line);padding:14px 8px 10px 0;overscroll-behavior:contain}
+.msg{padding:10px 0;display:flex;align-items:start;gap:12px}
+.msg .text{margin-top:5px;line-height:1.5}
+.msg small{display:inline}
+.composer{display:flex;align-items:center;gap:10px}
+.composer textarea{height:65px;max-height:150px;min-height:45px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.calendar>div{padding:7px;background:white}
+.calendar .day{min-height:110px}
+.calendar .weekday{background:#f3f6fc;text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+.day b{display:inline-grid;place-items:center;width:26px;height:26px;font-size:13px}
+.day.today b{background:var(--navy);color:white;border-radius:50%}
+.day button{font-size:12px;width:100%;text-align:left;display:block;padding:5px 6px;margin-top:5px;border-radius:5px}
+.datelist{display:none}
+dialog{width:min(94vw,555px);background:white;color:inherit;border:1px solid var(--line);box-shadow:0 20px 100px #051b4838;border-radius:16px;padding:24px;max-height:92dvh}
+dialog::backdrop,.scrim{background:#07152d77}
+body:has(dialog[open]){overflow:hidden}
+dialog .paneltop{flex-wrap:nowrap}
+.formbottom{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#toast{position:fixed;bottom:22px;right:22px;max-width:min(440px,90vw);z-index:10;background:#162843;color:white;padding:14px 18px;border-radius:10px;box-shadow:0 6px 20px #13285a22}
+#toast:empty{display:none}
+@media(max-width:1150px){aside{width:206px;padding-inline:13px}.workspace{margin-left:206px}.stat{padding:14px}.stat-label{gap:7px;font-size:13px}.metrics{gap:10px}.panel{padding:16px}.table{padding:0}.projectrow{padding-inline:14px;gap:9px}.duo{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.metrics{grid-template-columns:1fr 1fr}.duo{grid-template-columns:1fr}.projectrow{grid-template-columns:1fr 1fr 1fr}.projectrow .projectname{grid-column:span 2}.projectrow.header{display:none}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:810px){
+ aside{display:none;width:min(285px,85%)}body.menu aside,body.menu .scrim{display:flex}body.menu{overflow:hidden}
+ .scrim{position:fixed;inset:0;z-index:4}
+ .mobile{background:var(--navy);color:white;padding:10px 15px;display:flex;align-items:center;gap:12px}
+ .mobile .brand{font-size:18px}.mobile .brand .bar{display:none}.mobile .brand img{max-height:40px}
+ .mobile .icon{color:white}.mobile .icon:hover{color:var(--navy)}
+ .workspace{margin:0;padding:20px 16px 40px}.gate{grid-template-columns:1fr;align-content:start;background:white}
+ .gateaside{padding:26px}.gateaside .brand{font-size:24px;max-width:none}.gateaside .brand .bar{height:32px}
+ .gateaside>:not(.brand){display:none}.gatebody{padding:38px 22px}.auth h2{font-size:26px}
+ .chatgrid{grid-template-columns:1fr}.rooms{height:auto;max-height:172px}.chatpanel{height:62dvh}
+ .calendar{display:none}.datelist{display:block}.pagehead .muted{font-size:14px}
+}
+@media(max-width:570px){
+ .workspace{padding-inline:13px}.panel{padding:15px}.table{padding:0}.pagehead{margin-bottom:18px}
+ .pagehead h1{font-size:26px}.pagehead .primary,.btn,button{font-size:14px;padding:10px 12px}
+ .metrics{gap:10px;margin-bottom:14px}.stat{padding:13px 11px}.stat-label{flex-direction:column;align-items:start;gap:8px}
+ .stat strong{font-size:23px;margin-top:9px}.stat strong.money{font-size:20px}
+ h2{font-size:18px}.toolbar{display:grid;gap:9px}.toolbar select{width:100%;font-size:16px}
+ .projectrow{grid-template-columns:1fr 1fr;gap:13px}.projectrow .projectname{grid-column:1/-1}
+ .pair{grid-template-columns:1fr}.entry{gap:9px;flex-wrap:wrap}.entry .fill{flex-basis:116px}
+ .entry .actions{gap:1px}.entry .tile{width:36px;height:36px}.icon{padding:8px}
+ .msg{gap:7px}.msg .avatar{display:none}.msg .actions{flex-direction:column;gap:0}
+ .composer{gap:6px}.composer button{padding:10px}.composer svg{display:none}
+ .tabs{gap:1px}.tabs button{font-size:13px;padding:8px}
+ dialog{padding:18px}.link{font-size:14px}.schedule .paneltop{align-items:start}
+ .person{gap:8px}#toast{right:5vw}.stack{gap:14px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict'
+
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
+const root=$('#root'), modal=$('#modal')
+const statuses=['Pending','In progress','Completed']
+const filters=['All','Open',...statuses,'Past deadline','Payment due','Paid']
+const tables=['profiles','projects','tasks','payments','files','messages']
+const nav=[['overview','Overview','grid'],['projects','Projects','folder'],['schedule','Schedule','calendar'],['chat','Chat','chat'],['team','Team','team']]
+const images={
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ folder:'M3 20V5q0-1 1-1h6l2 3h8q1 0 1 1v12zM3 10h18',
+ calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1',
+ chat:'M4 4h16q1 0 1 1v12q0 1-1 1H9l-6 4V5q0-1 1-1M7 9h10m-10 4h6',
+ team:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8.5 3a4 4 0 1 0 .01 8 4 4 0 0 0-.01-8M16 4a4 4 0 0 1 0 7m2 4q4 0 4 6',
+ plus:'M12 4v16M4 12h16',close:'M5 5l14 14M5 19 19 5',menu:'M3 6h18M3 12h18M3 18h18',
+ money:'M6 4h12M6 9h12M7 4q11 0 7 7-2 3-8 2l9 8',
+ check:'M12 2a10 10 0 1 0 .1 0M7 12l3 3 7-7',clock:'M12 2a10 10 0 1 0 .1 0M12 6v6l4 2',
+ alert:'M12 3 1 21h22L12 3ZM12 10v4m0 3v.2',
+ exit:'M10 3H4v18h6M10 12h12m-5-5 5 5-5 5',back:'M21 12H4l7-7M4 12l7 7',
+ arrow:'M3 12h18l-7-7m7 7-7 7',left:'M15 5 8 12l7 7',right:'M9 5l7 7-7 7',
+ trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',
+ edit:'M4 16 16 4l4 4L8 20l-5 1zM14 6l4 4',
+ send:'M2 3l20 9-20 9 3-9zM5 12h17',download:'M12 3v12l-5-5m5 5 5-5M3 15v6h18v-6',
+ upload:'M12 16V3l-5 5m5-5 5 5M3 16v5h18v-5',search:'M10 3a7 7 0 1 0 .1 0M15 15l6 6',
+ database:'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0',
+ file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',
+ user:'M12 3a4 4 0 1 0 .01 8 4 4 0 0 0-.01-8M4 21v-2q0-5 8-5t8 5v2',
+ lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2'
+}
+const icon=n=>n?'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+images[n]+'"/></svg>':''
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const act=(key,label,cls='',ic='',id='')=>`<button type="button" class="${cls}" data-action="${key}" data-id="${esc(id)}">${icon(ic)}${label}</button>`
+const tool=(key,id,ic,title)=>`<button type="button" class="icon ${ic==='trash'?'danger':''}" aria-label="${esc(title)}" title="${esc(title)}" data-action="${key}" data-id="${esc(id)}">${icon(ic)}</button>`
+const options=(items,current)=>items.map(item=>{const [v,k]=Array.isArray(item)?item:[item,item];return `<option value="${esc(v)}" ${v===current?'selected':''}>${esc(k)}</option>`}).join('')
+const field=(name,title,value='',extra='',type='text')=>`<label>${title}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`
+const select=(name,title,items,current)=>`<label>${title}<select name="${name}">${options(items,current)}</select></label>`
+const area=(name,title,value,max)=>`<label>${title}<textarea rows="4" name="${name}" maxlength="${max}">${esc(value)}</textarea></label>`
+const empty=message=>`<div class="empty">${esc(message)}</div>`
+const tag=(label,cls='')=>`<span class="tag ${cls}">${esc(label)}</span>`
+const tile=(ic,cls='')=>`<span class="tile ${cls}">${icon(ic)}</span>`
+const panel=(title,action,body)=>`<section class="panel"><div class="paneltop"><h2>${title}</h2>${action}</div>${body}</section>`
+const head=(title,sub='',buttons='')=>`<div class="pagehead"><div><h1>${esc(title)}</h1>${sub?'<p class="muted">'+esc(sub)+'</p>':''}</div>${buttons}</div>`
+const pad=n=>String(n).padStart(2,'0')
+const iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
+const local=s=>new Date(s+'T12:00:00')
+const today=()=>iso(new Date())
+const shift=n=>{let d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+const date=(s,year=true)=>local(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',...(year?{year:'numeric'}:{})})
+const cents=x=>Math.round(Number(x)*100)
+const money=x=>'₹'+Number(x).toLocaleString('en-IN',{maximumFractionDigits:2})
+const uid=()=>crypto.randomUUID()
+const now=()=>new Date().toISOString()
+const byDate=(a,b)=>a.date.localeCompare(b.date)
+const blank=()=>Object.fromEntries(tables.map(t=>[t,[]]))
+let data=blank(), db, user='', demo=false, page='overview', projectId='', filter='All', search='', tab='Tasks', room='team', month=local(today())
+let channel, generation=0, loading=false, pending=false, busy=false, toastTimer, poll, debounced, readBusy=false
+const drafts=new Map(), blobs=new Map()
+const find=(table,id)=>data[table].find(r=>r.id===id)
+const me=()=>find('profiles',user)
+const admin=()=>me()?.role==='admin'&&me()?.access==='approved'
+const members=()=>data.profiles.filter(m=>m.access==='approved')
+const project=id=>find('projects',id)
+const titleOf=id=>project(id)?.title||'Project'
+const nameOf=id=>find('profiles',id)?.name||(id?'Former member':'Unassigned')
+const previous=s=>s<today()
+const late=p=>p.status!=='Completed'&&previous(p.deadline)
+const initials=n=>esc(n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())
+const avatar=(id,n=nameOf(id))=>`<span class="avatar t${(id||'0').charCodeAt(0)%5}" title="${esc(n)}">${initials(n)}</span>`
+const faces=ids=>`<div class="faces" aria-label="${esc(ids.map(id=>nameOf(id)).join(', '))}">${ids.slice(0,4).map(id=>avatar(id)).join('')}${ids.length>4?'<span class="avatar">+'+(ids.length-4)+'</span>':''}${!ids.length?'<small>Unassigned</small>':''}</div>`
+const pLink=id=>act('project',esc(titleOf(id)),'name','',id)
+function account(p){
+ const paid=data.payments.filter(x=>x.project_id===p.id).reduce((a,b)=>a+cents(b.amount),0)
+ const due=cents(p.amount)-paid
+ const [label,color]=!Number(p.amount)?['No amount set','']:due<=0?['Paid','good']:paid?['Part paid','warn']:['Unpaid','bad']
+ return {paid:paid/100,due:due/100,label,badge:tag(label,color)}
+}
+function status(p){
+ const cls={'Completed':'good','In progress':'info','Pending':'warn'}[p.status]
+ return `<select class="status ${cls}" aria-label="Status for ${esc(p.title)}" data-status="${p.id}">${options(statuses,p.status)}</select>`
+}
+function notify(text){
+ clearTimeout(toastTimer)
+ $('#toast').textContent=text
+ toastTimer=setTimeout(()=>$('#toast').textContent='',4300)
+}
+function explain(e){
+ const m=e?.message||String(e)
+ if(!navigator.onLine&&!demo||/failed to fetch|networkerror|load failed|network request failed/i.test(m))return 'No connection. Check your internet and the Supabase URL.'
+ if(/invalid login credentials|invalid credentials/i.test(m))return 'Incorrect username or password. Please try again.'
+ if(/already registered|already exists|duplicate key|username taken/i.test(m))return 'That username is taken. Sign in or choose another.'
+ if(/email not confirmed|confirm email/i.test(m))return 'Email confirmation is still on. Ask the admin to disable Confirm email and confirm any existing account in Supabase.'
+ if(/schema cache|relation .* does not exist|could not find the table|database error saving new user|profile is missing/i.test(m))return 'Database setup is missing or incomplete. Run supabase-setup.sql in the SQL Editor and check your Auth settings.'
+ if(/row.level security|permission denied|insufficient privilege|not authorized|42501/i.test(m))return 'You do not have permission for this action. Check your role with an admin.'
+ if(/exceeded the maximum|too large|payload too|file size|entity too/i.test(m))return 'File too big. Maximum 50 MB or your lower Supabase project limit.'
+ if(/invalid api key/i.test(m))return 'Check SUPABASE_URL and the publishable key for this project.'
+ return m
+}
+function fail(e){
+ const el=modal.open?$('#modal .error'):$('#problem')
+ if(el){el.textContent=explain(e); if(modal.open) el.scrollIntoView({block:'nearest'})}
+ else notify(explain(e))
+}
+function unwrap(result){if(result.error)throw result.error;return result.data}
+const guard=(ok,message)=>{if(!ok)throw Error(message)}
+async function save(job){
+ if(busy)return
+ busy=true
+ const buttons=$$('button:not(:disabled),select[data-status],input[type=checkbox][data-task],form [type=submit]')
+ buttons.forEach(b=>b.disabled=true)
+ $$('.error').forEach(e=>e.textContent='')
+ try{await job()}catch(e){fail(e)}
+ finally{
+  busy=false
+  buttons.forEach(b=>b.disabled=false)
+  if(pending)queueRefresh()
+ }
+}
+let logoURL=''
+function brand(){
+ return `<div class="brand">${logoURL?'<img src="'+esc(logoURL)+'" alt="'+esc(TEAM_NAME)+'">':'<i class="bar"></i><span>'+esc(TEAM_NAME)+'</span>'}</div>`
+}
+function loadLogo(){
+ // Fetch the optional asset once when served from a website. Local file previews use text.
+ if(logoURL||!/^https?:$/.test(location.protocol)||!window.Worker)return
+ const src=`onmessage=async ({data})=>{
+   try{
+    const response=await fetch(data)
+    postMessage(response.ok?await response.blob():null)
+   }catch{postMessage(null)}
+ }`
+ const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}))
+ const worker=new Worker(url)
+ const stop=()=>{worker.terminate();URL.revokeObjectURL(url)}
+ worker.onerror=stop
+ worker.onmessage=({data})=>{
+  stop()
+  if(!data)return
+  const image=new Image()
+  image.onload=()=>{
+   logoURL=image.src
+   $('#favicon').href=logoURL
+   $$('.brand').forEach(b=>b.outerHTML=brand())
+  }
+  image.onerror=()=>URL.revokeObjectURL(image.src)
+  image.src=URL.createObjectURL(data)
+ }
+ worker.postMessage(new URL('logo.png',location.href).href)
+}
+function gate(body){
+ closeMenu()
+ root.innerHTML=`<div class="gate"><div class="gateaside">${brand()}<div><h1>One team.<br><span>One workspace.</span></h1><p>Keep projects, deadlines, payments and conversations together.</p></div>
+ <svg class="circuit" viewBox="0 0 600 250" aria-hidden="true"><g stroke="#3354a2" stroke-width="2"><path d="M0 200h158l89-89h100L458 0h142M0 220h167l89-89h100L467 20h133M127 260l73-73h147l102-102h170M268 260l46-46h49l104-104h144M220 198h64l42-42h70l50-50M455 165h165M281 19h74l34-34"/><circle cx="281" cy="19" r="6"/><circle cx="455" cy="165" r="6"/><circle cx="220" cy="198" r="6"/></g></svg>
+ <div class="eyebrow">Project management</div></div>
+ <div class="gatebody"><section class="auth">${body}<div class="error" role="alert" id="problem"></div></section></div></div>`
+}
+function connect(reason=''){
+ gate(`${tile('database')}<h2>Connect your database</h2><p>${esc(reason||'Set up Supabase to share this private workspace with your team.')}</p>
+ <ol><li>Run <code>supabase-setup.sql</code> in Supabase.</li><li>Turn off <strong>Confirm email</strong> for the Email provider.</li><li>Add your project URL and publishable key at the top of <code>index.html</code>, then reload.</li></ol>
+ <div class="stack">${act('demo','Explore with sample data '+icon('arrow'),'primary')}<small style="text-align:center">Sample changes are not saved.</small></div>`)
+}
+function authView(signup=false){
+ gate(`${tile('lock')}<h2>${signup?'Create account':'Welcome back'}</h2><p>${signup?'New team accounts need admin approval.':'Sign in to your team workspace.'}</p>
+ <form data-form="${signup?'signup':'login'}">${signup?field('display','Full name','','required maxlength="90" autocomplete="name"'):''}
+ ${field('username','Username','','required minlength="1" maxlength="48" pattern="[a-z0-9._\\-]+" autocapitalize="none" autocomplete="username" spellcheck="false" title="Use lowercase letters, numbers, dots, dashes or underscores"')}
+ ${signup?'<small>Use lowercase letters, numbers, dots, dashes or underscores.</small>':''}
+ ${field('password','Password','','minlength="8" required autocomplete="'+(signup?'new-password':'current-password')+'"','password')}
+ ${signup?'<small>At least 8 characters.</small>':''}<button class="primary">${signup?'Create account':'Sign in'}</button></form>
+ ${act(signup?'login':'signup',signup?'Already registered? Sign in':'Create an account','link')}`)
+}
+function waiting(p){
+ const removed=p.access==='removed'
+ gate(`${tile(removed?'lock':'clock')}<h2>${removed?'Access removed':'Waiting for approval'}</h2><p>${esc(p.name)}, ${removed?'an admin has removed your team access.':'your account is ready. An admin must approve you before you can open projects.'}</p>${act('refresh','Check access','primary')}${act('exit','Sign out','outline')}`)
+}
+function validKey(key){
+ if(/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))return true
+ try{const pieces=key.split('.');return pieces.length===3&&JSON.parse(atob(pieces[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch{return false}
+}
+async function boot(){
+ document.title=TEAM_NAME+' · Team projects'
+ loadLogo()
+ if(SUPABASE_KEY&&!validKey(SUPABASE_KEY.trim()))return connect('Key refused. Use only a publishable or legacy anon key. Never use a secret or service_role key. Rotate any secret that was shared.')
+ if(!SUPABASE_URL||!SUPABASE_KEY)return connect()
+ if(!/^https:\/\/[^/\s]+\/?$/.test(SUPABASE_URL)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(SUPABASE_URL))return connect('Enter the HTTPS project URL from your Supabase project settings.')
+ gate('<p>Connecting to your team…</p>')
+ try{
+  await new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js'
+    script.onload=resolve;script.onerror=()=>reject(Error('Cannot load Supabase. Check your internet connection and reload.'))
+    document.head.append(script)
+  })
+  db=window.supabase.createClient(SUPABASE_URL.trim(),SUPABASE_KEY.trim(),{auth:{detectSessionInUrl:false}})
+  db.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'&&user&&!demo)setTimeout(()=>reset(),0)
+    else if(event==='SIGNED_IN'&&session&&session.user.id!==user&&!busy&&!demo)setTimeout(()=>begin(session.user.id),0)
+  })
+  const session=unwrap(await db.auth.getSession()).session
+  if(session)await begin(session.user.id)
+  else authView()
+ }catch(e){connect(explain(e))}
+}
+function sample(){
+ const people=['Tamilselvan G','Tharunkumar A','Priyadharshan V','Kavya R','Harish K']
+ data=blank()
+ data.profiles=people.map((name,i)=>({id:uid(),name,role:i?'member':'admin',access:i===4?'waiting':'approved',username:name.split(' ')[0].toLowerCase(),reads:{}}))
+ const ids=data.profiles.map(p=>p.id)
+ user=ids[0];demo=true;generation++
+ const rows=[
+ ['Smart irrigation controller','Greenfield Farms',2,1,68000,30000,[0,1]],
+ ['Inventory mobile app','Kaveri Textiles',5,1,125000,80000,[1,2]],
+ ['Vision inspection system','Axis Precision',-2,1,95000,0,[0,2,3]],
+ ['Campus energy monitor','Erode College',9,0,42000,0,[3]],
+ ['Warehouse sensor network','Metro Logistics',-6,2,74000,74000,[0,1]],
+ ['Delivery tracking portal','Bluebird Foods',15,0,0,0,[2,3]],
+ ['Line follower robot','Tech Club',-10,2,18500,14000,[1,3]]]
+ rows.forEach(([title,client,days,status,amount,paid,people],i)=>{
+  const id=uid()
+  data.projects.push({id,title,client,phone:'',description:['Monitor soil moisture and switch irrigation zones using an ESP32 and a mobile dashboard.','Build barcode scanning and a daily inventory report for the warehouse.','Check sample parts for missing components using a camera.'][i]||'Build a working prototype and prepare a walkthrough for the client.',start_date:shift(-24),deadline:shift(days),status:statuses[status],amount,members:people.map(i=>ids[i])})
+  if(paid)data.payments.push({id:uid(),project_id:id,amount:paid,paid_on:shift(-15),note:'First payment'})
+ })
+ ;[['Calibrate moisture sensor',0,0,0],['Review dashboard layout',0,0,1],['Test barcode scanner',1,1,2],['Check camera alignment',2,0,-1],['Prepare test report',2,2,1],['Send parts list',3,0,5],['Finish enclosure',4,0,-7,true]].forEach(([title,p,m,d,done=false])=>data.tasks.push({id:uid(),title,project_id:data.projects[p].id,assignee:ids[m],due_date:shift(d),done}))
+ ;[['The new sensor boards are ready for testing.',1,null],['I can review the data after lunch.',2,null],['Can we test both moisture probes today?',1,0]].forEach(([body,m,p],i)=>data.messages.push({id:uid(),body,sender:ids[m],project_id:p===null?null:data.projects[p].id,created_at:new Date(Date.now()-(30-i*10)*60000).toISOString()}))
+ render()
+}
+
+function unread(id){
+ const stamp=me()?.reads?.[id]
+ return data.messages.filter(m=>(m.project_id||'team')===id&&m.sender!==user&&(!stamp||Date.parse(m.created_at)>Date.parse(stamp))).length
+}
+const counter=n=>n?'<span class="counter">'+n+'</span>':''
+function navHTML(){
+ const all=Array.from(new Set(data.messages.map(m=>m.project_id||'team'))).reduce((n,id)=>n+unread(id),0)
+ const waiting=admin()?data.profiles.filter(p=>p.access==='waiting').length:0
+ return nav.map(([id,title,ic])=>act('nav',title+counter(id==='chat'?all:id==='team'?waiting:0),(page==='detail'?'projects':page)===id?'active':'',ic,id)).join('')
+}
+function overview(){
+ const ps=data.projects,open=ps.filter(p=>p.status!=='Completed'),lateCount=open.filter(late).length
+ const due=ps.filter(p=>account(p).due>0).sort((a,b)=>account(b).due-account(a).due)
+ const mine=data.tasks.filter(t=>!t.done&&t.assignee===user).sort((a,b)=>a.due_date.localeCompare(b.due_date))
+ const next=open.sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,6)
+ const stats=[['Open projects',open.length,'folder','','Open'],['Past deadline',lateCount,'alert','bad','Past deadline'],['Completed',ps.length-open.length,'check','good','Completed'],['Payment due',money(due.reduce((n,p)=>n+account(p).due,0)),'money','warn','Payment due']]
+ return head('Overview','Welcome back, '+me().name.split(' ')[0]+' · '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),act('newProject','New project','primary','plus'))+
+ '<div class="metrics">'+stats.map(([label,n,ic,color,f])=>act('filter','<span class="stat-label">'+tile(ic,color)+label+'</span><strong class="'+(ic==='money'?'money':'')+'">'+n+'</strong>','stat','',f)).join('')+'</div>'+
+ '<div class="duo"><div class="stack">'+panel('Next deadlines',act('nav','Schedule '+icon('right'),'link','','schedule'),next.map(p=>`<div class="entry">${dateBox(p.deadline)}<div class="fill">${pLink(p.id)}<small>${esc(p.client)}</small></div>${late(p)?tag('Late','bad'):tag(p.status,p.status==='Pending'?'warn':'info')}</div>`).join('')||empty('No open projects. Add one to see its deadline.'))+
+ act('filter','View all projects '+icon('arrow'),'outline','','All')+'</div><div class="stack">'+
+ panel('My tasks',tag(mine.length+' open','info'),mine.map(t=>taskRow(t,true)).join('')||empty('No open tasks assigned to you.'))+'</div></div>'+
+ '<div style="height:18px"></div>'+panel('Payments to collect',act('filter','View projects '+icon('right'),'link','','Payment due'),due.map(p=>{
+ const a=account(p);return `<div class="entry"><div class="fill">${pLink(p.id)}<small>${esc(p.client)}</small></div>${a.badge}<b>${money(a.due)}</b>${admin()?tool('newPayment',p.id,'plus','Record payment'):''}</div>`
+ }).join('')||empty('No outstanding balances.'))
+}
+function dateBox(d,done=false){
+ return `<div class="datebox ${!done&&previous(d)?'late':''}">${Number(d.slice(-2))}<small>${local(d).toLocaleDateString('en-GB',{month:'short'})}</small></div>`
+}
+function taskRow(t,personal=false){
+ const due=!t.done&&previous(t.due_date)
+ return `<div class="entry"><input type="checkbox" data-task="${t.id}" aria-label="Mark ${esc(t.title)} ${t.done?'unfinished':'done'}" ${t.done?'checked':''}>
+ <div class="fill"><button class="name ${t.done?'done':''}" data-action="${personal?'project':'editTask'}" data-id="${personal?t.project_id:t.id}">${esc(t.title)}</button>
+ <small>${esc(personal?titleOf(t.project_id):nameOf(t.assignee))}</small></div>
+ <span class="due ${due?'late':''}">${due?'Late · ':t.done?'Done · ':''}${date(t.due_date,false)}</span>
+ ${personal?'':tools('Task',t.id)}</div>`
+}
+function tools(kind,id,editable=true){
+ return '<div class="actions">'+(editable?tool('edit'+kind,id,'edit','Edit '+kind.toLowerCase()):'')+tool('delete'+kind,id,'trash','Delete '+kind.toLowerCase())+'</div>'
+}
+function projectList(){
+ const results=data.projects.filter(p=>{
+  const matches=filter==='All'||p.status===filter||(filter==='Open'&&p.status!=='Completed')||(filter==='Past deadline'&&late(p))||(filter==='Payment due'&&account(p).due>0)||(filter==='Paid'&&account(p).label==='Paid')
+  return matches&&[p.title,p.client,p.phone,...p.members.map(id=>nameOf(id))].join(' ').toLowerCase().includes(search.trim().toLowerCase())
+ })
+ return results.length?`<section class="panel table"><div class="projectrow header"><span>Project / client</span><span>Team</span><span>Status</span><span>Deadline</span><span>Payment</span></div>
+ ${results.map(p=>{
+ const a=account(p)
+ return `<div class="projectrow"><div class="projectname">${pLink(p.id)}<small>${esc(p.client)}</small></div>${faces(p.members)}${status(p)}
+ <div>${date(p.deadline)}${late(p)?'<small class="late">Past deadline</small>':''}</div>
+ <div>${a.badge}<small>${a.due?money(a.due)+' due':money(p.amount)}</small></div></div>`}).join('')}</section>`:empty(data.projects.length?'No matches. Change your search or filter.':'No projects yet. Use New project to start one.')
+}
+function projects(){
+ return head('Projects',data.projects.length+' total',act('newProject','New project','primary','plus'))+
+ `<div class="toolbar"><label class="search">${icon('search')}<input id="search" type="search" aria-label="Search projects" placeholder="Search projects, clients or team" value="${esc(search)}"></label>
+ <select id="filter" aria-label="Filter projects">${options(filters,filter)}</select></div><div id="results">${projectList()}</div>`
+}
+function detail(){
+ const p=project(projectId)
+ if(!p)return act('nav','All projects','link','back','projects')+empty('This project is no longer available.')
+ const tabs=['Tasks','Files','Payments','Chat']
+ const tasks=data.tasks.filter(t=>t.project_id===p.id).sort((a,b)=>Number(a.done)-Number(b.done)||a.due_date.localeCompare(b.due_date))
+ const a=account(p)
+ const facts=[['Start date',date(p.start_date)],['Deadline',date(p.deadline)+(late(p)?' <span class="late">Late</span>':'')],['Payment',a.badge+' '+money(a.due)+' due'],['Status',status(p)]]
+ return act('nav','Projects','link','back','projects')+head(p.title,p.client+(p.phone?' · '+p.phone:''),'<div class="actions">'+act('editProject','Edit project','outline','edit',p.id)+(admin()?tool('deleteProject',p.id,'trash','Delete project'):'')+'</div>')+
+ `<div class="stack"><section class="panel stack"><div class="facts">${facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div>
+ <div class="row wrap">${faces(p.members)}<span class="muted">${esc(p.members.map(id=>nameOf(id)).join(', '))}</span></div>
+ ${p.description?'<div class="text">'+esc(p.description)+'</div>':''}</section>
+ <div class="tabs">${tabs.map(t=>act('tab',t+(t==='Chat'?counter(unread(p.id)):''),t===tab?'active':'','',t)).join('')}</div>
+ ${tab==='Tasks'?panel('Tasks ('+tasks.filter(t=>t.done).length+'/'+tasks.length+')',act('newTask','Add task','primary','plus',p.id),tasks.map(t=>taskRow(t)).join('')||empty('No tasks yet. Add the first milestone.')):tab==='Payments'?payments(p):tab==='Files'?files(p):chatPanel(p.id)}</div>`
+}
+function payments(p){
+ const a=account(p),rows=data.payments.filter(x=>x.project_id===p.id).sort((a,b)=>b.paid_on.localeCompare(a.paid_on))
+ const buttons=admin()?'<div class="actions">'+act('editProject','Set total','outline','edit',p.id)+(a.due?act('newPayment','Record payment','primary','plus',p.id)+act('balance','Mark balance as paid','outline','check',p.id):'')+'</div>':''
+ return panel('Payments',a.badge,`<div class="stack"><div class="facts"><div><small>Total</small><b>${money(p.amount)}</b></div><div><small>Received</small><b>${money(a.paid)}</b></div><div><small>Balance</small><b>${money(a.due)}</b></div></div>${buttons}<div>${rows.map(x=>`<div class="entry"><div class="fill"><strong>${money(x.amount)}</strong><small>${date(x.paid_on)}</small></div><span class="fill text">${esc(x.note)}</span>${admin()?tools('Payment',x.id):''}</div>`).join('')||empty(p.amount?'No payments recorded yet.':'An admin can set a total to start recording payments.')}</div></div>`)
+}
+function files(p){
+ const rows=data.files.filter(f=>f.project_id===p.id)
+ return panel('Project files','',`<div class="drop" id="drop">Drop files here or ${act('pick','choose files','link','upload')}<input id="uploads" type="file" multiple hidden aria-label="Upload project files"><small>Up to 50 MB each</small><div id="progress" role="status"></div></div>
+ ${rows.map(f=>`<div class="entry">${tile('file')}<div class="fill"><b>${esc(f.name)}</b><small>${Math.ceil(f.size_bytes/1024)} KB · ${esc(nameOf(f.uploaded_by))}</small></div>
+ <div class="actions">${tool('download',f.id,'download','Download file')}${admin()||f.uploaded_by===user?tool('deleteFile',f.id,'trash','Delete file'):''}</div></div>`).join('')||empty('No files yet. Upload client documents or design files here.')}`)
+}
+function schedule(){
+ const prefix=iso(month).slice(0,7)
+ const start=new Date(month.getFullYear(),month.getMonth(),1,12)
+ const days=new Date(month.getFullYear(),month.getMonth()+1,0,12).getDate()
+ const events=[...data.projects.map(p=>({date:p.deadline,id:p.id,text:p.title,done:p.status==='Completed',kind:'Project'})),...data.tasks.filter(t=>!t.done).map(t=>({date:t.due_date,id:t.project_id,text:t.title,kind:'Task'}))].filter(e=>e.date.startsWith(prefix)).sort(byDate)
+ const event=e=>{
+  const isLate=!e.done&&previous(e.date)
+  return act('project',(isLate?'Late · ':e.done?'Completed · ':'')+e.kind+' · '+esc(e.text),isLate?'bad':e.done?'good':'info','',e.id)
+ }
+ return head('Schedule','Project deadlines and unfinished tasks')+
+ `<section class="panel schedule"><div class="paneltop"><h2>${month.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2><div class="actions">${tool('month','-1','left','Previous month')}${act('month','Today','outline','','0')}${tool('month','1','right','Next month')}</div></div>
+ <div class="calendar">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="weekday">'+d+'</div>').join('')}${'<div></div>'.repeat((start.getDay()+6)%7)}
+ ${Array.from({length:days},(_,i)=>{const d=prefix+'-'+pad(i+1);return '<div class="day '+(d===today()?'today':'')+'"><b>'+(i+1)+'</b>'+events.filter(e=>e.date===d).map(event).join('')+'</div>'}).join('')}</div>
+ <div class="datelist">${events.map(e=>'<div class="entry">'+dateBox(e.date,e.done)+event(e)+'</div>').join('')}</div>${events.length?'':empty('No deadlines this month. Try another month.')}</section>`
+}
+function chatPanel(id){
+ const rows=data.messages.filter(m=>(m.project_id||'team')===id).sort((a,b)=>a.created_at.localeCompare(b.created_at))
+ return `<section class="panel chatpanel"><h2>${esc(id==='team'?'Whole team':titleOf(id))}</h2>
+ <div class="log" id="log" data-scroll="log-${id}" tabindex="0" aria-label="Message history">${rows.map(m=>`<div class="msg" data-message="${m.id}">${avatar(m.sender)}<div class="fill"><b>${esc(nameOf(m.sender))}</b>
+ <small>${new Date(m.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><div class="text">${esc(m.body)}</div></div>
+ ${m.sender===user||admin()?tools('Message',m.id,m.sender===user):''}</div>`).join('')||empty('No messages yet. Start the conversation.')}</div>
+ <form data-form="send" data-id="${id}" class="composer"><textarea aria-label="Message" name="body" placeholder="Write a message…" maxlength="5000" required>${esc(drafts.get(id)||'')}</textarea><button class="primary">${icon('send')}Send</button></form></section>`
+}
+function chat(){
+ if(room!=='team'&&!project(room))room='team'
+ return head('Chat','Team and project conversations')+`<div class="chatgrid"><div class="panel rooms" data-scroll="rooms">
+ ${['team',...data.projects.map(p=>p.id)].map(id=>act('room',esc(id==='team'?'Whole team':titleOf(id))+counter(unread(id)),'room '+(room===id?'active':''),id==='team'?'team':'folder',id)).join('')}</div>${chatPanel(room)}</div>`
+}
+function team(){
+ const list=(access,title,note)=>{
+  const people=data.profiles.filter(m=>m.access===access)
+  return panel(title,tag(people.length),people.map(m=>{
+   const controls=access!=='approved'?act('approve',access==='removed'?'Restore access':'Approve','primary','',m.id):
+    act(m.role==='admin'?'member':'admin',m.role==='admin'?'Make member':'Make admin','outline','',m.id)+act('resetPassword','Set password','outline','',m.id)
+   return `<div class="entry">${avatar(m.id)}<div class="fill"><b>${esc(m.name)}${m.id===user?' (you)':''}</b><small>@${esc(m.username)}</small></div>${tag(access==='approved'?(m.role==='admin'?'Admin':'Member'):access==='waiting'?'Waiting':'Removed',access==='approved'?'info':'warn')}
+   ${admin()&&m.id!==user?'<div class="actions">'+controls+(access!=='removed'?act('remove','Remove access','danger','',m.id):'')+'</div>':''}</div>`
+  }).join('')||empty(note))
+ }
+ return head('Team','People with access to '+TEAM_NAME,act('account','My account','outline','user'))+
+ '<div class="stack">'+(admin()?list('waiting','Waiting for approval','No pending requests.'):'')+list('approved','Members','No approved members.')+(admin()?list('removed','Removed access','No accounts have been removed.'):'')+'</div>'
+}
+
+function closeMenu(){document.body.classList.remove('menu')}
+function render(live=false){
+ const person=me()
+ if(!person)return
+ if(person.access!=='approved'){
+  modal.close()
+  drafts.clear()
+  waiting(person)
+  return
+ }
+ const existing=$('main')
+ const show=({overview,projects,schedule,chat,team,detail})[page]
+ const markup=show()
+ if(!existing){
+  root.innerHTML=`<div class="mobile">${tool('menu','','menu','Navigation')}${brand()}</div><div class="scrim" data-action="menu"></div>
+  <aside>${brand()}<div><div class="eyebrow">Workspace</div><nav aria-label="Main"></nav></div>
+  <div class="bottom">${act('refresh','Refresh','','arrow')}${act('exit',demo?'Exit sample':'Sign out','','exit')}<button class="profile" data-action="account"></button></div></aside>
+  <div class="workspace">${demo?'<div class="notice"><b>Sample workspace</b> · Changes are not saved. '+act('exit','Exit sample','link')+'</div>':''}
+  <div class="error" role="alert" id="problem"></div><main></main></div>`
+ }
+ const main=$('main')
+ if(live&&existing){
+  // Keep active inputs mounted. The modal lives outside main and is never repainted here.
+  const x=scrollX,y=scrollY
+  const scrolls=$$('[data-scroll]').map(el=>[el.dataset.scroll,el.scrollTop,el.scrollLeft])
+  const source=document.createElement('main')
+  source.innerHTML=markup
+  patch(main,source)
+  for(const [key,top,left] of scrolls){
+    const el=$('[data-scroll="'+key+'"]')
+    if(el){el.scrollTop=top;el.scrollLeft=left}
+  }
+  window.scrollTo(x,y)
+ }else{
+  main.innerHTML=markup
+  if($('#log'))$('#log').scrollTop=$('#log').scrollHeight
+ }
+ const navContent=navHTML()
+ if($('nav').innerHTML!==navContent)$('nav').innerHTML=navContent
+ $('.profile').innerHTML=avatar(user)+'<div class="fill">'+esc(person.name)+'<small>'+ (admin()?'Admin':'Member')+' · My account</small></div>'+icon('right')
+ markRead()
+}
+function patch(target,source){
+ if(target.nodeType===3){if(target.data!==source.data)target.data=source.data;return}
+ if(target.isEqualNode(source)||target===document.activeElement&&target.matches('textarea,input,select'))return
+ if(target.matches('textarea, input, select')){
+  if(target.id==='search'||target.tagName==='TEXTAREA')return
+  target.replaceWith(source.cloneNode(true))
+  return
+ }
+ for(const a of [...target.attributes])if(!source.hasAttribute(a.name))target.removeAttribute(a.name)
+ for(const a of source.attributes)if(target.getAttribute(a.name)!==a.value)target.setAttribute(a.name,a.value)
+ ;[...source.childNodes].forEach((node,i)=>{
+   const curr=target.childNodes[i]
+   if(!curr)target.append(node.cloneNode(true))
+   else if(curr.nodeName!==node.nodeName)curr.replaceWith(node.cloneNode(true))
+   else patch(curr,node)
+ })
+ while(target.childNodes.length>source.childNodes.length)target.lastChild.remove()
+}
+function go(dest,id=''){
+ closeMenu()
+ page=dest
+ if(dest==='detail'){projectId=id;tab='Tasks'}
+ render()
+ window.scrollTo(0,0)
+}
+function activeRoom(){
+ if(page==='chat')return room
+ if(page==='detail'&&tab==='Chat'&&project(projectId))return projectId
+}
+async function markRead(){
+ const id=activeRoom(), box=$('#log')
+ if(!box||!id||readBusy||document.hidden||box.scrollHeight-box.scrollTop-box.clientHeight>18||!unread(id))return
+ const last=data.messages.filter(m=>(m.project_id||'team')===id).sort((a,b)=>b.created_at.localeCompare(a.created_at))[0]
+ const epoch=generation
+ readBusy=true
+ try{
+  if(!demo)unwrap(await db.rpc('team_seen',{message_id:last.id}))
+  if(epoch===generation&&me()){
+   me().reads[id]=last.created_at
+   render(true)
+  }
+ }catch(e){fail(e)}finally{readBusy=false}
+}
+document.addEventListener('scroll',e=>{if(e.target.id==='log')markRead()},true)
+function reset(){
+ generation++
+ clearInterval(poll);clearTimeout(debounced)
+ if(channel){db.removeChannel(channel);channel=null}
+ modal.close();closeMenu()
+ data=blank();user='';room='team';page='overview';projectId='';filter='All';search='';tab='Tasks'
+ loading=false;pending=false;readBusy=false;month=local(today())
+ drafts.clear();blobs.clear()
+ const wasDemo=demo;demo=false
+ $('#toast').textContent=''
+ if(wasDemo)boot()
+ else authView()
+}
+async function begin(id){
+ if(id===user&&channel)return
+ if(user&&id!==user)reset()
+ user=id
+ const epoch=++generation
+ gate('<p>Loading your workspace…</p>'+act('exit','Sign out','link'))
+ channel=db.channel('team-'+epoch)
+ for(const table of tables)channel.on('postgres_changes',{event:'*',schema:'public',table},()=>{if(epoch===generation)queueRefresh()})
+ channel.subscribe(state=>{if(epoch===generation&&state==='SUBSCRIBED')queueRefresh()})
+ poll=setInterval(()=>{if(!document.hidden)queueRefresh()},45000)
+ await sync()
+}
+async function rows(getQuery,order='id'){
+ const out=[]
+ for(let offset=0;;){
+  const {data:batch,error,count}=await getQuery().order(order).range(offset,offset+499)
+  if(error)throw error
+  if(!batch.length)break
+  out.push(...batch)
+  offset+=batch.length
+  if(count!=null&&offset>=count)break
+ }
+ return out
+}
+function queueRefresh(){
+ if(!user||demo)return
+ pending=true
+ clearTimeout(debounced)
+ debounced=setTimeout(()=>{if(pending&&!busy&&!loading)sync()},180)
+}
+async function sync(force=false){
+ if(demo){render(true);return}
+ if(!user)return
+ if(loading){pending=true;if(!force)return;await loading;if(!user||demo)return}
+ const epoch=generation
+ pending=false
+ const refresh=async()=>{
+  try{
+   const profiles=await rows(()=>db.from('profiles').select('*',{count:'exact'}))
+   if(epoch!==generation)return
+   const mine=profiles.find(p=>p.id===user)
+   if(!mine){
+    const current=user
+    await db.auth.signOut({scope:'local'})
+    if(user===current)reset()
+    fail(Error('Session ended or profile is missing. Sign in again.'))
+    return
+   }
+   const fresh=blank()
+   fresh.profiles=profiles
+   if(mine.access==='approved'){
+    await Promise.all(tables.slice(1).map(async t=>{
+     fresh[t]=await rows(()=>db.from(t).select('*',{count:'exact'}))
+    }))
+   }
+   if(epoch!==generation)return
+   fresh.projects.sort((a,b)=>b.created_at.localeCompare(a.created_at))
+   fresh.files.sort((a,b)=>b.created_at.localeCompare(a.created_at))
+   fresh.profiles.sort((a,b)=>a.name.localeCompare(b.name))
+   if(admin()&&mine.role!=='admin'&&modal.open)modal.close()
+   data=fresh
+   if($('#problem'))$('#problem').textContent=''
+   render(true)
+  }catch(e){if(epoch===generation)fail(e)}
+ }
+ loading=refresh()
+ await loading
+ if(epoch===generation){loading=false;if(pending&&!busy)queueRefresh()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){queueRefresh();markRead()}})
+window.addEventListener('focus',queueRefresh)
+window.addEventListener('online',queueRefresh)
+window.addEventListener('offline',()=>{if(!demo)fail(Error('No connection'))})
+function pop(title,body,kind='',id='',button='Save',danger=false){
+ const errors='<div class="error" role="alert"></div>'
+ modal.innerHTML=`<div class="paneltop"><h2 id="dialogTitle">${esc(title)}</h2>${tool('close','','close','Close dialog')}</div>`+
+ (kind?`<form data-form="${kind}" data-id="${esc(id)}">${body}${errors}<div class="formbottom">${act('close','Cancel','outline')}<button class="primary ${danger?'danger':''}">${button}</button></div></form>`:body+errors)
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ modal.querySelector('input:not([type=checkbox]),textarea')?.focus()
+}
+modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()})
+function projectForm(id){
+ const p=project(id)||{start_date:today(),deadline:shift(7),members:[],status:'Pending'}
+ pop(id?'Edit project':'New project',
+ field('title','Project title',p.title,'maxlength="140" required')+
+ '<div class="pair">'+field('client','Client name',p.client,'required maxlength="120"')+field('phone','Client phone',p.phone,'maxlength="40"','tel')+'</div>'+
+ area('description','Description',p.description,8000)+
+ '<div class="pair">'+field('start_date','Start date',p.start_date,'required','date')+field('deadline','Deadline',p.deadline,'required','date')+'</div>'+
+ '<div class="pair">'+select('status','Status',statuses,p.status)+(admin()?field('amount','Total amount (₹)',p.amount||'','min="0" max="99999999999.99" step="0.01" inputmode="decimal"','number'):'')+'</div>'+
+ '<fieldset><legend>Assigned team members</legend>'+members().map(m=>`<label><input type="checkbox" name="members" value="${m.id}" ${p.members.includes(m.id)?'checked':''}>${esc(m.name)}</label>`).join('')+'</fieldset>',
+ 'project',id,id?'Save changes':'Create project')
+}
+function taskForm(id){
+ const t=find('tasks',id)||{due_date:project(projectId).deadline}
+ pop(id?'Edit task':'Add task',field('title','Task',t.title,'required maxlength="240"')+
+ select('assignee','Assignee',[['','Unassigned'],...members().map(m=>[m.id,m.name])],t.assignee)+field('due_date','Due date',t.due_date,'required','date')+
+ '<label class="check"><input type="checkbox" name="done" '+(t.done?'checked':'')+'>Done</label>','task',id,id?'Save task':'Add task')
+}
+function paymentForm(pid,id=''){
+ const p=project(pid),x=find('payments',id)
+ const available=(cents(account(p).due)+cents(x?.amount||0))/100
+ pop(id?'Edit payment':'Record payment','<p>'+esc(p.title)+' · '+money(available)+' available</p>'+
+ field('amount','Payment amount (₹)',x?.amount,'required step="0.01" min="0.01" inputmode="decimal" max="'+available+'"','number')+
+ field('paid_on','Payment date',x?.paid_on||today(),'required','date')+area('note','Note',x?.note,500),'payment',id,id?'Save payment':'Record payment')
+ modal.querySelector('form').dataset.project=pid
+}
+function passwordFields(){
+ return field('password','New password','','required minlength="8" autocomplete="new-password"','password')+field('confirm','Confirm new password','','required minlength="8" autocomplete="new-password"','password')+'<small>Use at least 8 characters.</small>'
+}
+function accountForm(){
+ pop('My account','<form data-form="name">'+field('name','Full name',me().name,'required maxlength="90"')+'<small>@'+esc(me().username)+'</small><button class="primary">Save name</button></form><hr style="margin:24px 0;border:1px solid var(--line)"><form data-form="password">'+passwordFields()+'<button class="outline">Change password</button></form>')
+}
+async function write(table,values,id=''){
+ if(demo){
+  if(id){
+   const row=find(table,id)
+   guard(row,'This item no longer exists.')
+   Object.assign(row,values)
+   return row
+  }
+  const row={id:uid(),created_at:now(),...values}
+  if(table==='messages')row.sender=user
+  if(table==='files')row.uploaded_by=user
+  if(table==='projects')data[table].unshift(row)
+  else data[table].push(row)
+  return row
+ }
+ const q=db.from(table)
+ return unwrap(await (id?q.update(values).eq('id',id):q.insert(values)).select().single())
+}
+async function updated(message='Saved'){
+ modal.close()
+ await sync(true)
+ if(message)notify(message)
+}
+async function manage(id,action,secret){
+ if(demo){
+  const m=find('profiles',id)
+  if(action==='remove'){m.access='removed';m.role='member'}
+  else if(action==='approve')m.access='approved'
+  else if(action!=='password')m.role=action
+ }else unwrap(await db.rpc('team_manage',{target:id,action,secret:secret??null}))
+ await updated(action==='password'?(demo?'Sample only. No password stored.':'Password changed. Member sessions revoked.'):'Team access updated')
+}
+async function submit(form){
+ const {form:kind,id}=form.dataset
+ const fd=new FormData(form), v=Object.fromEntries(fd)
+ const need=k=>{const s=v[k].trim();guard(s,'Please fill in all required fields.');return s}
+ if(kind==='signup'||kind==='login'){
+  const username=need('username')
+  guard(/^[a-z0-9._-]{1,48}$/.test(username),'Use only lowercase letters, numbers, dots, dashes and underscores.')
+  const credentials={email:username+'@'+LOGIN_DOMAIN,password:v.password}
+  const result=unwrap(kind==='login'?await db.auth.signInWithPassword(credentials):
+    await db.auth.signUp({...credentials,options:{data:{name:need('display')}}}))
+  if(kind==='signup'&&result.user?.identities?.length===0)throw Error('Username taken')
+  guard(result.session,'Confirm email')
+  await begin(result.user.id)
+  return
+ }
+ if(kind==='project'){
+  guard(v.start_date<=v.deadline,'Deadline must be on or after the start date.')
+  const values={title:need('title'),client:need('client'),phone:v.phone.trim(),description:v.description.trim(),start_date:v.start_date,deadline:v.deadline,status:v.status,members:fd.getAll('members')}
+  if(admin()){
+   values.amount=Number(v.amount||0)
+   guard(!id||values.amount>=account(project(id)).paid,'The total is below the amount already received.')
+  }
+  const p=await write('projects',values,id)
+  await updated(id?'Project updated':'Project created')
+  if(!id)go('detail',p.id)
+  return
+ }
+ if(kind==='task'){
+  await write('tasks',{...(!id?{project_id:projectId}:{}),title:need('title'),assignee:v.assignee||null,due_date:v.due_date,done:fd.has('done')},id)
+ }else if(kind==='payment'){
+  const pid=form.dataset.project
+  guard(cents(v.amount)<=cents(account(project(pid)).due)+cents(find('payments',id)?.amount||0),'Payment exceeds the balance.')
+  await write('payments',{...(!id?{project_id:pid}:{}),amount:Number(v.amount),paid_on:v.paid_on,note:v.note.trim()},id)
+ }else if(kind==='name'){
+  await write('profiles',{name:need('name')},user)
+ }else if(kind==='password'||kind==='reset'){
+  guard(v.password===v.confirm,'The two passwords must match.')
+  guard(new TextEncoder().encode(v.password).length<=72,'Use a password of at most 72 bytes.')
+  if(kind==='reset')return manage(id,'password',v.password)
+  if(!demo)unwrap(await db.auth.updateUser({password:v.password}))
+  return updated(demo?'Sample only. No password stored.':'Password changed')
+ }else if(kind==='send'){
+  const body=need('body')
+  await write('messages',{project_id:id==='team'?null:id,body})
+  if(form.elements.body.value===v.body){form.elements.body.value='';drafts.delete(id)}
+  await sync(true)
+  const log=$('#log')
+  if(log)log.scrollTop=log.scrollHeight
+  form.elements.body.focus()
+  return
+ }else if(kind==='message'){
+  await write('messages',{body:need('body')},id)
+ }else if(kind==='remove')return remove(form.dataset.table,id)
+ else if(kind==='access')return manage(id,form.dataset.operation)
+ await updated()
+}
+
+const bucket=()=>db.storage.from('project-files')
+async function upload(list){
+ if(!list.length)return
+ const pid=projectId,progress=$('#progress')
+ const failures=[]
+ let uploaded=0
+ for(const [i,file] of list.entries()){
+  progress.textContent='Uploading '+(i+1)+' of '+list.length
+  const ext=file.name.match(/\.[a-zA-Z0-9]{1,12}$/)?.[0].toLowerCase()||''
+  const path=pid+'/'+user+'/'+uid()+ext
+  try{
+   guard(file.size<=52428800,'File too big. Maximum 50 MB.')
+   if(!demo)unwrap(await bucket().upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'}))
+   try{
+    const row=await write('files',{project_id:pid,name:file.name,size_bytes:file.size,path})
+    if(demo)blobs.set(row.id,file)
+    uploaded++
+   }catch(error){
+    if(!demo){
+     try{unwrap(await bucket().remove([path]))}
+     catch{throw Error(explain(error)+' Storage cleanup failed. Ask an admin to check '+path)}
+    }
+    throw error
+   }
+  }catch(e){failures.push(file.name+' — '+explain(e))}
+ }
+ progress.textContent=''
+ $('#uploads')&&($('#uploads').value='')
+ await sync(true)
+ if(failures.length)fail(Error(failures.join(' · ')))
+ if(uploaded)notify(uploaded+' file'+(uploaded>1?'s':'')+' uploaded')
+}
+async function download(id){
+ const f=find('files',id)
+ let blob=blobs.get(id)
+ if(!demo){
+  const signed=unwrap(await bucket().createSignedUrl(f.path,60))
+  const res=await fetch(signed.signedUrl)
+  guard(res.ok,'Download failed. Refresh and try again.')
+  blob=await res.blob()
+ }
+ const url=URL.createObjectURL(blob)
+ const a=document.createElement('a')
+ a.href=url;a.download=f.name;a.rel='noopener';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function confirmDelete(table,id){
+ const r=find(table,id)
+ const label={projects:'project',tasks:'task',files:'file',payments:'payment',messages:'message'}[table]
+ const item=table==='payments'?money(r.amount):r.name||r.title||r.body
+ pop('Delete '+label+'?','<p class="text">'+esc(item)+'</p><p class="muted">'+(table==='projects'?'All tasks, payments, stored files and chat messages in this project will also be deleted. ':'')+'This cannot be undone.</p>','remove',id,'Delete '+label,true)
+ modal.querySelector('form').dataset.table=table
+}
+async function remove(table,id){
+ if(demo){
+  if(table==='projects'){
+   for(const f of data.files.filter(f=>f.project_id===id))blobs.delete(f.id)
+   for(const t of tables.slice(2))data[t]=data[t].filter(r=>r.project_id!==id)
+  }
+  if(table==='files')blobs.delete(id)
+  data[table]=data[table].filter(r=>r.id!==id)
+ }else{
+  if(table==='files')unwrap(await bucket().remove([find(table,id).path]))
+  if(table==='projects'){
+   const paths=await rows(()=>db.rpc('team_paths',{project:id},{count:'exact'}),'path')
+   for(let i=0;i<paths.length;i+=100)unwrap(await bucket().remove(paths.slice(i,i+100).map(x=>x.path)))
+  }
+  unwrap(await db.from(table).delete().eq('id',id).select('id').single())
+ }
+ if(table==='projects'){drafts.delete(id);go('projects')}
+ await updated('Deleted')
+}
+function action(key,id){
+ const handler={
+  demo:sample,login:()=>authView(),signup:()=>authView(true),
+  menu:()=>{document.body.classList.toggle('menu');if(document.body.classList.contains('menu'))$('nav button').focus()},
+  close:()=>modal.close(),account:()=>{closeMenu();accountForm()},
+  exit:()=>save(async()=>{
+   if(!demo){const id=user;unwrap(await db.auth.signOut({scope:'local'}));if(user!==id)return}
+   reset()
+  }),
+  nav:()=>{if(id==='projects'){filter='All';search=''}go(id)},
+  refresh:()=>save(async()=>{closeMenu();await sync(true)}),
+  newProject:()=>projectForm(''),editProject:()=>projectForm(id),project:()=>go('detail',id),
+  filter:()=>{search='';filter=id;go('projects')},
+  tab:()=>{tab=id;render()},room:()=>{room=id;render()},
+  month:()=>{month=id==='0'?local(today()):new Date(month.getFullYear(),month.getMonth()+Number(id),1,12);render()},
+  newTask:()=>taskForm(''),editTask:()=>taskForm(id),
+  newPayment:()=>paymentForm(id),editPayment:()=>paymentForm(find('payments',id).project_id,id),
+  balance:()=>save(async()=>{
+   const due=account(project(id)).due
+   guard(due>0,'No balance remaining.')
+   await write('payments',{project_id:id,amount:due,note:'Balance paid',paid_on:today()})
+   await updated('Balance paid')
+  }),
+  editMessage:()=>pop('Edit message',area('body','Message',find('messages',id).body,5000),'message',id),
+  pick:()=>$('#uploads').click(),download:()=>save(()=>download(id)),
+  approve:()=>save(()=>manage(id,'approve')),
+  resetPassword:()=>pop('Set password','<p>Set a new password for '+esc(nameOf(id))+'. This ends all their sessions.</p>'+passwordFields(),'reset',id,'Set password')
+ }
+ if(['member','admin','remove'].includes(key)){
+  const text=key==='remove'?'Remove access':key==='member'?'Make member':'Make admin'
+  pop(text+'?','<p>'+esc(nameOf(id))+' · @'+esc(find('profiles',id).username)+'</p>','access',id,text,key==='remove')
+  modal.querySelector('form').dataset.operation=key
+ }else if(key.startsWith('delete'))confirmDelete(key.slice(6).toLowerCase()+'s',id)
+ else handler[key]?.()
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-action]')
+ if(!el||busy)return
+ try{action(el.dataset.action,el.dataset.id||'')}catch(e){fail(e)}
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeMenu()
+ if(e.target.closest('.composer')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){
+  e.preventDefault();e.target.form.requestSubmit()
+ }
+})
+document.addEventListener('submit',e=>{
+ e.preventDefault()
+ const form=e.target
+ save(()=>submit(form))
+})
+document.addEventListener('input',e=>{
+ const el=e.target
+ if(el.id==='search'){search=el.value;$('#results').innerHTML=projectList()}
+ if(el.closest('.composer'))drafts.set(el.form.dataset.id,el.value)
+})
+document.addEventListener('change',e=>{
+ const el=e.target
+ if(el.id==='filter'){filter=el.value;$('#results').innerHTML=projectList()}
+ if(el.id==='uploads')save(()=>upload([...el.files]))
+ if(el.dataset.status||el.dataset.task){
+  const isStatus=!!el.dataset.status,id=el.dataset.status||el.dataset.task
+  const row=find(isStatus?'projects':'tasks',id),old=isStatus?row.status:row.done
+  save(async()=>{
+   try{
+    await write(isStatus?'projects':'tasks',isStatus?{status:el.value}:{done:el.checked},id)
+    await sync(true)
+    if(isStatus)notify('Status updated')
+   }catch(e){if(isStatus)el.value=old;else el.checked=old;throw e}
+  })
+ }
+})
+for(const event of ['dragover','dragleave','drop'])document.addEventListener(event,e=>{
+ if(!$('#drop'))return
+ e.preventDefault()
+ const target=e.target.closest('#drop')
+ $('#drop').classList.toggle('hover',!!target&&event==='dragover')
+ if(target&&event==='drop')save(()=>upload([...e.dataTransfer.files]))
+})
+boot()
+</script>
+</body>
+</html>
